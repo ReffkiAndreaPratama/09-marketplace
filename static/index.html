@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Marketplace</h1>
+      <p class="sub" id="stats-line">loading catalogue…</p>
+    </div>
+    <button id="toggle-sell">+ Sell an item</button>
+  </header>
+
+  <section class="toolbar">
+    <input id="q" type="search" placeholder="Search title or description…">
+    <select id="category">
+      <option value="">All categories</option>
+      <option>electronics</option><option>home</option><option>fashion</option>
+      <option>books</option><option>sports</option><option>other</option>
+    </select>
+    <select id="sort">
+      <option value="newest">Newest</option>
+      <option value="price-asc">Price ↑</option>
+      <option value="price-desc">Price ↓</option>
+      <option value="title">Title A–Z</option>
+    </select>
+    <label class="check"><input type="checkbox" id="in-stock"> in stock</label>
+  </section>
+
+  <form id="sell-form" class="sell hidden">
+    <input id="s-title" placeholder="Title" maxlength="120" required>
+    <input id="s-price" placeholder="Price in cents (e.g. 4999)" inputmode="numeric" required>
+    <select id="s-category">
+      <option>electronics</option><option>home</option><option>fashion</option>
+      <option>books</option><option>sports</option><option>other</option>
+    </select>
+    <select id="s-condition">
+      <option>new</option><option>like-new</option><option>used</option><option>refurbished</option>
+    </select>
+    <input id="s-seller" placeholder="Seller name" maxlength="40" required>
+    <input id="s-stock" placeholder="Stock" inputmode="numeric" value="1">
+    <input id="s-desc" placeholder="Description (optional)" maxlength="1000">
+    <button type="submit">List item</button>
+    <span id="sell-error" class="error"></span>
+  </form>
+
+  <section id="grid" class="grid"></section>
+  <p id="empty" class="empty hidden">No listings match — loosen the filters.</p>
+
+  <section class="orders">
+    <h2>Recent orders</h2>
+    <ul id="order-list"></ul>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
